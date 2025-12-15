@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Library Management System</title>
+
+    <!-- ===== CSS CODE ===== -->
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f3;
+        }
+
+        .container {
+            width: 70%;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 8px 15px;
+            background: #3498db;
+            border: none;
+            color: white;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        .return {
+            background: #27ae60;
+        }
+
+        .return:hover {
+            background: #1e8449;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #3498db;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Library Management System</h1>
+
+        <div class="box">
+            <h2>Add Book</h2>
+            <input type="text" id="bookId" placeholder="Book ID">
+            <input type="text" id="bookName" placeholder="Book Name">
+            <input type="text" id="authorName" placeholder="Author Name">
+            <button onclick="addBook()">Add Book</button>
+        </div>
+
+        <div class="box">
+            <h2>Issue / Return Book</h2>
+            <input type="text" id="issueId" placeholder="Book ID">
+            <button onclick="issueBook()">Issue Book</button>
+            <button class="return" onclick="returnBook()">Return Book</button>
+        </div>
+
+        <div class="box">
+            <h2>Book List</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Book ID</th>
+                        <th>Book Name</th>
+                        <th>Author</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="bookTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT CODE ===== -->
+    <script>
+        let library = [];
+
+        function addBook() {
+            let id = document.getElementById("bookId").value;
+            let name = document.getElementById("bookName").value;
+            let author = document.getElementById("authorName").value;
+
+            if (id === "" || name === "" || author === "") {
+                alert("Please fill all fields");
+                return;
+            }
+
+            library.push({
+                id: id,
+                name: name,
+                author: author,
+                status: "Available"
+            });
+
+            displayBooks();
+            clearInputs();
+        }
+
+        function displayBooks() {
+            let table = document.getElementById("bookTable");
+            table.innerHTML = "";
+
+            library.forEach(book => {
+                let row = table.insertRow();
+                row.insertCell(0).innerHTML = book.id;
+                row.insertCell(1).innerHTML = book.name;
+                row.insertCell(2).innerHTML = book.author;
+                row.insertCell(3).innerHTML = book.status;
+            });
+        }
+
+        function issueBook() {
+            let id = document.getElementById("issueId").value;
+
+            library.forEach(book => {
+                if (book.id === id && book.status === "Available") {
+                    book.status = "Issued";
+                }
+            });
+            displayBooks();
+        }
+
+        function returnBook() {
+            let id = document.getElementById("issueId").value;
+
+            library.forEach(book => {
+                if (book.id === id && book.status === "Issued") {
+                    book.status = "Available";
+                }
+            });
+            displayBooks();
+        }
+
+        function clearInputs() {
+            document.getElementById("bookId").value = "";
+            document.getElementById("bookName").value = "";
+            document.getElementById("authorName").value = "";
+        }
+    </script>
+
+</body>
+
+</html>
